@@ -73,16 +73,16 @@
       <dt>App</dt><dd>Exception for Android (<code>com.exception.filemanager</code>)</dd>
       <dt>Developer</dt><dd>Hazem Oukal</dd>
       <dt>Contact</dt><dd><a href="mailto:haex@gmail.com">haex@gmail.com</a></dd>
-      <dt>Last updated</dt><dd>17 November 2026</dd>
+      <dt>Last updated</dt><dd>9 December 2026</dd>
     </dl>
   </div>
 
   <h2>The short version</h2>
   <div class="summary">
     <ul>
-      <li>Exception doesn't collect, sell or share your personal information.</li>
-      <li>The app has no internet permission, so it can't send your files or data anywhere.</li>
-      <li>No ads, no analytics, no tracking and no accounts.</li>
+      <li>The developer of Exception doesn't collect, sell or share your personal information. Two services the app uses receive some when you use them: OpenSubtitles.com gets your subtitle searches, and once you have used translation (opening it, or its language packs in Settings, counts), Google's ML Kit component collects an identifier for this installation and diagnostics; see <a href="#en-subtitles">Subtitles</a>.</li>
+      <li>The app goes online when you ask it to find subtitles online or to translate them. Once you have used translation, Google's translation component may also send its diagnostics to Google later, in the background. The app never uploads your files, and nothing in the Void ever goes online.</li>
+      <li>No ads, no tracking and no accounts, and no analytics of the app's own. Google's translation component reports diagnostics to Google after you have used it; see <a href="#en-subtitles">Subtitles</a>.</li>
       <li>Your files, and everything the app learns about them, stay on your device unless you choose to share or export them.</li>
       <li>Your Void PIN is never saved, and when the app asks you to confirm your screen lock, Android does the checking.</li>
     </ul>
@@ -100,7 +100,10 @@
   <p>All of this is kept in the app's private storage, which other apps can't access.</p>
   <ul>
     <li><strong>A file index:</strong> file names, locations, sizes, dates, the lengths of videos and sound files and which app each file came from, so groups load quickly. It's rebuilt by scanning your storage. Files you mark as favorites are noted here too.</li>
-    <li><strong>Settings and customisations:</strong> your groups, including any you merged, their names, icons you chose, their order and the order of sections inside them, layouts, quick access, the short-video and resume lengths, and which apps you chose to show in Shorts and Videos.</li>
+    <li><strong>Settings and customisations:</strong> your groups, including any you merged, their names, icons you chose, their order and the order of sections inside them, layouts, quick access, the short-video and resume lengths, and which apps you chose to show in Shorts and Videos, and your subtitle language and size.</li>
+    <li><strong>Playlists:</strong> their names and the locations of the videos and sound files in them, in the order you put them. Files in the Void are never added to a playlist.</li>
+    <li><strong>Subtitles:</strong> copies of subtitle files you choose for a video, and subtitles you download or translate when they can't be saved next to the video. Subtitles that can be saved next to the video are saved there, like any other file of yours.</li>
+    <li><strong>Translation language packs:</strong> the languages you have translated subtitles to or from, about 30 MB each. You can remove them in Settings, under Subtitles.</li>
     <li><strong>Playback positions:</strong> where you stopped in each video and each sound file, so it can continue from there.</li>
     <li><strong>The Recycle bin:</strong> files you delete are kept for 30 days so you can restore them, then removed the next time you open the app. You can restore or delete them sooner.</li>
     <li><strong>The Void:</strong> files you lock are moved inside the app and always encrypted with AES-256-GCM, using a random key that is itself locked with a key derived from your PIN (PBKDF2-HMAC-SHA256). The Void asks you to choose a PIN before the first file goes in, and nothing can be moved into it without one. Your PIN itself is never saved. Changing the PIN re-locks the key, not the files.</li>
@@ -114,14 +117,23 @@
     <li><strong>Opening with another app:</strong> the file is handed to the app you choose. For videos, the point where you stopped may be passed along so playback continues, and that app may report back where you stopped.</li>
     <li><strong>Exporting from the Void:</strong> files are copied to the folder you choose.</li>
   </ul>
-  <p><strong>Android backup.</strong> If backup is turned on for your device, Android may copy the app's settings and customisations, including group names, icons you chose and your Shorts and Videos app choices, to your Google account, or to a new phone when you transfer your data. The Void, its keys, the Recycle bin, the file index and your playback positions are always left out; because custom groups, files you added to groups by hand and your favorites are stored in the file index, they stay on the phone too. Backups are handled by Google under Google's privacy policy, and the developer can't see them.</p>
+
+  <h3 id="en-subtitles">Subtitles</h3>
+  <p>These are the only times the app uses the internet. Each begins only when you start it yourself, from a video's Subtitles menu or from the list of language packs in Settings; the one thing that can happen later on its own is ML Kit sending the diagnostics described below. None of them is available for a video in the Void, and nothing from the Void is ever sent anywhere.</p>
+  <ul>
+    <li><strong>Searching for subtitles online.</strong> The search goes to <a href="https://www.opensubtitles.com">OpenSubtitles.com</a>. It sends the text in the search box (which starts as the video's file name, and which you can change), the languages you picked, and a fingerprint of the video: a 16-character number worked out from the file's size and its first and last 64 KB, which helps find subtitles made for that exact release but contains none of the picture or sound. Downloading a subtitle sends which one you chose. OpenSubtitles also sees your IP address, as any website does. You don't sign in, and the app sends nothing else about you. OpenSubtitles handles this data under its own privacy policy.</li>
+    <li><strong>Translating subtitles.</strong> Translation runs on your phone using Google's ML Kit, and the subtitle text is never sent anywhere. The first time you translate to or from a language, the app downloads that language pack from Google, about 30 MB (over Wi-Fi or another unmetered network only, unless you untick the box). Translations are powered by Google Translate. Once you have used ML Kit (translating, opening the Translate dialog, which works out the subtitle's language, or opening the list of language packs in Settings), it may send Google diagnostic and usage information. It keeps this on the phone and sends it later in the background, possibly after you have closed the dialog or the app, whenever the phone is online. The information is your device's make, model and Android version, the app's name and version, an identifier for this installation, performance figures such as how long a translation took and error codes, and the pair of languages translated. It never includes the subtitle text, your files or anything from the Void. Google says it uses this to maintain and improve ML Kit and doesn't pass it to third parties; see <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure</a>.</li>
+  </ul>
+
+  <p><strong>Android backup.</strong> If backup is turned on for your device, Android may copy the app's settings and customisations, including group names, icons you chose and your Shorts and Videos app choices, to your Google account, or to a new phone when you transfer your data. The Void, its keys, the Recycle bin, the file index, your playback positions, the subtitle files the app keeps, and ML Kit's installation identifier and unsent diagnostics are always left out; because custom groups, files you added to groups by hand, your favorites and your playlists are stored in the file index, they stay on the phone too. Backups are handled by Google under Google's privacy policy, and the developer can't see them.</p>
   <p><strong>Crash reports.</strong> If your device settings allow it, Google Play may give the developer reports about crashes and freezes that don't identify you. These come from Google Play, not from the app.</p>
 
   <h2>Deleting your data</h2>
-  <p>Everything the app stores is deleted when you clear the app's storage or uninstall it. That includes the Void, its PIN and the Recycle bin, so export anything you want to keep first. There is one exception: from Android 11, your phone's uninstall screen may offer to keep the app's data. If you tick that box, the data stays on your device and is used again if you reinstall the app. To delete it later, reinstall the app and uninstall it again without ticking the box. Your other files stay where they are.</p>
+  <p>Everything the app stores is deleted when you clear the app's storage or uninstall it. That includes the Void, its PIN and the Recycle bin, so export anything you want to keep first. Subtitles saved next to a video stay there, as your other files do. There is one exception: from Android 11, your phone's uninstall screen may offer to keep the app's data. If you tick that box, the data stays on your device and is used again if you reinstall the app. To delete it later, reinstall the app and uninstall it again without ticking the box. Your other files stay where they are.</p>
+  <p>The developer holds no data about you, so there is nothing to ask the developer to delete. What OpenSubtitles.com and Google receive is kept under their own privacy policies.</p>
 
   <h2>Children</h2>
-  <p>Exception isn't directed at children, and it doesn't collect personal data from anyone, including children.</p>
+  <p>Exception isn't directed at children. The developer collects no personal data from anyone, including children; see <a href="#en-subtitles">Subtitles</a> for what Google's ML Kit collects if translation is used.</p>
 
   <h2>Changes to this policy</h2>
   <p>If this policy changes, the new version will be posted on this page with a new "Last updated" date.</p>
@@ -138,16 +150,16 @@
       <dt>التطبيق</dt><dd>Exception لأندرويد (<code dir="ltr">com.exception.filemanager</code>)</dd>
       <dt>المطوّر</dt><dd><bdi>Hazem Oukal</bdi></dd>
       <dt>التواصل</dt><dd><a href="mailto:haex@gmail.com" dir="ltr">haex@gmail.com</a></dd>
-      <dt>آخر تحديث</dt><dd>17 نوفمبر 2026</dd>
+      <dt>آخر تحديث</dt><dd>9 ديسمبر 2026</dd>
     </dl>
   </div>
 
   <h2>باختصار</h2>
   <div class="summary">
     <ul>
-      <li>لا يجمع تطبيق Exception معلوماتك الشخصية، ولا يبيعها، ولا يشاركها.</li>
-      <li>ليس لدى التطبيق إذن الوصول إلى الإنترنت، لذا لا يستطيع إرسال ملفاتك أو بياناتك إلى أي مكان.</li>
-      <li>لا إعلانات، ولا تحليلات، ولا تتبّع، ولا حسابات.</li>
+      <li>لا يجمع مطوّر تطبيق Exception معلوماتك الشخصية، ولا يبيعها، ولا يشاركها. لكن خدمتين يستخدمهما التطبيق تتلقّيان بعضها حين تستخدمهما: يتلقّى <span dir="ltr">OpenSubtitles.com</span> عمليات بحثك عن ترجمة نصية، وبعد أن تستخدم الترجمة (ويُحسب من ذلك فتحها، أو فتح حزم لغاتها في الإعدادات) يجمع مكوّن <span dir="ltr">ML Kit</span> من <span dir="ltr">Google</span> معرّفًا لهذا التثبيت وبيانات تشخيصية؛ راجع قسم <a href="#ar-subtitles">الترجمة النصية</a>.</li>
+      <li>يتصل التطبيق بالإنترنت حين تطلب منه البحث عن ترجمة نصية على الإنترنت أو ترجمتها إلى لغة أخرى. وبعد أن تستخدم الترجمة، قد يرسل مكوّن الترجمة من <span dir="ltr">Google</span> بياناته التشخيصية إلى <span dir="ltr">Google</span> لاحقًا في الخلفية. ولا يرفع التطبيق ملفاتك أبدًا، ولا يصل شيء مما في الفراغ إلى الإنترنت.</li>
+      <li>لا إعلانات، ولا تتبّع، ولا حسابات، ولا تحليلات خاصة بالتطبيق. أما مكوّن الترجمة من <span dir="ltr">Google</span> فيرسل إلى <span dir="ltr">Google</span> بيانات تشخيصية بعد أن تستخدمه؛ راجع قسم <a href="#ar-subtitles">الترجمة النصية</a>.</li>
       <li>تبقى ملفاتك وكل ما يعرفه التطبيق عنها على جهازك، إلا إذا اخترت مشاركتها أو تصديرها.</li>
       <li>لا يُحفظ رمز الفراغ أبدًا، وعندما يطلب التطبيق تأكيد قفل شاشتك فإن أندرويد هو من يتحقق منه.</li>
     </ul>
@@ -165,7 +177,10 @@
   <p>يُحفظ كل ذلك في مساحة التطبيق الخاصة التي لا تستطيع التطبيقات الأخرى الوصول إليها.</p>
   <ul>
     <li><strong>فهرس الملفات:</strong> أسماء الملفات ومواقعها وأحجامها وتواريخها ومدد الفيديو والملفات الصوتية والتطبيق الذي جاء منه كل ملف، لتظهر المجموعات بسرعة. ويُعاد بناؤه بفحص مساحة التخزين. وتُسجَّل فيه أيضًا الملفات التي تضعها في المفضلة.</li>
-    <li><strong>الإعدادات والتخصيصات:</strong> مجموعاتك، ومنها ما دمجته، وأسماؤها والأيقونات التي اخترتها وترتيبها وترتيب الأقسام داخلها وطرق عرضها والوصول السريع ومدة المقاطع القصيرة وحد استئناف الفيديو والتطبيقات التي اخترت إظهارها في المقاطع القصيرة والفيديوهات.</li>
+    <li><strong>الإعدادات والتخصيصات:</strong> مجموعاتك، ومنها ما دمجته، وأسماؤها والأيقونات التي اخترتها وترتيبها وترتيب الأقسام داخلها وطرق عرضها والوصول السريع ومدة المقاطع القصيرة وحد استئناف الفيديو والتطبيقات التي اخترت إظهارها في المقاطع القصيرة والفيديوهات، ولغة الترجمة النصية وحجمها.</li>
+    <li><strong>قوائم التشغيل:</strong> أسماؤها ومواقع الفيديوهات والملفات الصوتية التي فيها، بالترتيب الذي وضعتها به. ولا تُضاف ملفات الفراغ إلى أي قائمة تشغيل أبدًا.</li>
+    <li><strong>الترجمة النصية:</strong> نسخ من ملفات الترجمة النصية التي تختارها لفيديو، والترجمات التي تنزّلها أو تترجمها إذا تعذّر حفظها بجانب الفيديو. أما ما أمكن حفظه بجانب الفيديو فيُحفظ هناك ككل ملفاتك الأخرى.</li>
+    <li><strong>حزم لغات الترجمة:</strong> اللغات التي ترجمت الترجمة النصية منها أو إليها، نحو 30 ميغابايت لكل منها. ويمكنك إزالتها من الإعدادات، في قسم الترجمة النصية.</li>
     <li><strong>مواضع التشغيل:</strong> أين توقفت في كل فيديو وكل ملف صوتي، ليُكمل من هناك.</li>
     <li><strong>سلة المحذوفات:</strong> تُحفظ الملفات التي تحذفها 30 يومًا لتتمكن من استعادتها، ثم تُزال في المرة التالية التي تفتح فيها التطبيق. ويمكنك استعادتها أو حذفها قبل ذلك.</li>
     <li><strong>الفراغ:</strong> تُنقل الملفات التي تقفلها إلى داخل التطبيق وتُشفَّر دائمًا بخوارزمية <span dir="ltr">AES-256-GCM</span> بمفتاح عشوائي يُقفل هو نفسه بمفتاح مستخرج من رمزك بخوارزمية <span dir="ltr">PBKDF2-HMAC-SHA256</span>. يطلب الفراغ اختيار رمز قبل نقل أول ملف إليه، ولا يمكن نقل أي شيء إليه من دونه. لا يُحفظ رمزك نفسه أبدًا. وتغيير الرمز يعيد قفل المفتاح لا الملفات.</li>
@@ -179,14 +194,23 @@
     <li><strong>الفتح بتطبيق آخر:</strong> يُسلَّم الملف إلى التطبيق الذي تختاره. وفي الفيديو قد يُمرَّر الموضع الذي توقفت عنده ليُكمل التشغيل، وقد يُعيد ذلك التطبيق الموضع الذي توقفت عنده فيه.</li>
     <li><strong>التصدير من الفراغ:</strong> تُنسخ الملفات إلى المجلد الذي تختاره.</li>
   </ul>
-  <p><strong>النسخ الاحتياطي في أندرويد.</strong> إذا كان النسخ الاحتياطي مفعّلًا على جهازك، فقد ينسخ أندرويد إعدادات التطبيق وتخصيصاته، ومنها أسماء المجموعات والأيقونات التي اخترتها والتطبيقات التي اخترتها للمقاطع القصيرة والفيديوهات، إلى حسابك في <span dir="ltr">Google</span> أو إلى هاتف جديد عند نقل بياناتك. أما الفراغ ومفاتيحه وسلة المحذوفات وفهرس الملفات ومواضع التشغيل فتُستثنى دائمًا، ولأن المجموعات المخصّصة والملفات التي أضفتها إلى المجموعات يدويًا وملفاتك المفضلة محفوظة في فهرس الملفات فإنها تبقى على الهاتف أيضًا. تتولى <span dir="ltr">Google</span> النسخ الاحتياطية وفق سياسة الخصوصية الخاصة بها، ولا يستطيع المطوّر الاطلاع عليها.</p>
+
+  <h3 id="ar-subtitles">الترجمة النصية</h3>
+  <p>هذه هي المرات الوحيدة التي يستخدم فيها التطبيق الإنترنت. ولا يبدأ أي منها إلا حين تبدأه بنفسك، من قائمة الترجمة النصية في الفيديو أو من قائمة حزم اللغات في الإعدادات؛ والأمر الوحيد الذي قد يحدث لاحقًا من تلقاء نفسه هو إرسال <span dir="ltr">ML Kit</span> للبيانات التشخيصية الموصوفة أدناه. ولا يتاح أي منها لفيديو في الفراغ، ولا يُرسل شيء مما في الفراغ إلى أي مكان أبدًا.</p>
+  <ul>
+    <li><strong>البحث عن ترجمة نصية على الإنترنت.</strong> يذهب البحث إلى <a href="https://www.opensubtitles.com" dir="ltr">OpenSubtitles.com</a>. ويُرسل النص الموجود في مربع البحث (ويبدأ باسم ملف الفيديو، ويمكنك تغييره)، واللغات التي اخترتها، وبصمة للفيديو: رقم من 16 خانة يُحسب من حجم الملف ومن أول 64 كيلوبايت منه وآخر 64 كيلوبايت، يساعد على إيجاد ترجمة معدّة لذلك الإصدار بعينه ولا يحوي شيئًا من الصورة أو الصوت. وعند تنزيل ترجمة يُرسل أيها اخترت. ويرى OpenSubtitles أيضًا عنوان IP الخاص بك كما يراه أي موقع. لا تسجّل الدخول، ولا يُرسل التطبيق أي شيء آخر عنك. ويتعامل OpenSubtitles مع هذه البيانات وفق سياسة الخصوصية الخاصة به.</li>
+    <li><strong>ترجمة الترجمة النصية إلى لغة أخرى.</strong> تجري الترجمة على هاتفك باستخدام <span dir="ltr">ML Kit</span> من <span dir="ltr">Google</span>، ولا يُرسل نص الترجمة إلى أي مكان. وفي أول مرة تترجم فيها من لغة أو إليها، ينزّل التطبيق حزمة تلك اللغة من <span dir="ltr">Google</span>، نحو 30 ميغابايت (عبر Wi-Fi أو أي شبكة غير محدودة الاستهلاك فقط، ما لم تُلغِ تحديد الخيار). والترجمات مدعومة من <span dir="ltr">Google Translate</span>. وبعد أن تستخدم <span dir="ltr">ML Kit</span> (عند الترجمة، أو عند فتح نافذة الترجمة التي تتعرّف على لغة الترجمة النصية، أو عند فتح قائمة حزم اللغات في الإعدادات) قد يرسل إلى <span dir="ltr">Google</span> معلومات تشخيصية ومعلومات عن الاستخدام. وهو يحفظها على الهاتف ويرسلها لاحقًا في الخلفية متى اتصل الهاتف بالإنترنت، وقد يكون ذلك بعد أن تغلق النافذة أو التطبيق. وهذه المعلومات هي الشركة المصنّعة لجهازك وطرازه وإصدار أندرويد، واسم التطبيق وإصداره، ومعرّفًا لهذا التثبيت، وأرقامًا عن الأداء كالمدة التي استغرقتها الترجمة ورموز الأخطاء، وزوج اللغتين المترجم بينهما. ولا تتضمن أبدًا نص الترجمة النصية ولا ملفاتك ولا أي شيء من الفراغ. وتقول <span dir="ltr">Google</span> إنها تستخدمها لصيانة <span dir="ltr">ML Kit</span> وتحسينه ولا تنقلها إلى أطراف ثالثة؛ راجع <a href="https://developers.google.com/ml-kit/android-data-disclosure">إفصاح <span dir="ltr">Google</span> عن بيانات <span dir="ltr">ML Kit</span></a>.</li>
+  </ul>
+
+  <p><strong>النسخ الاحتياطي في أندرويد.</strong> إذا كان النسخ الاحتياطي مفعّلًا على جهازك، فقد ينسخ أندرويد إعدادات التطبيق وتخصيصاته، ومنها أسماء المجموعات والأيقونات التي اخترتها والتطبيقات التي اخترتها للمقاطع القصيرة والفيديوهات، إلى حسابك في <span dir="ltr">Google</span> أو إلى هاتف جديد عند نقل بياناتك. أما الفراغ ومفاتيحه وسلة المحذوفات وفهرس الملفات ومواضع التشغيل وملفات الترجمة النصية التي يحتفظ بها التطبيق ومعرّف التثبيت الذي يستخدمه <span dir="ltr">ML Kit</span> وبياناته التشخيصية التي لم تُرسل بعد فتُستثنى دائمًا، ولأن المجموعات المخصّصة والملفات التي أضفتها إلى المجموعات يدويًا وملفاتك المفضلة وقوائم التشغيل محفوظة في فهرس الملفات فإنها تبقى على الهاتف أيضًا. تتولى <span dir="ltr">Google</span> النسخ الاحتياطية وفق سياسة الخصوصية الخاصة بها، ولا يستطيع المطوّر الاطلاع عليها.</p>
   <p><strong>تقارير الأعطال.</strong> إذا سمحت إعدادات جهازك، قد يزوّد <span dir="ltr">Google Play</span> المطوّر بتقارير عن الأعطال وحالات التجمّد لا تكشف هويتك. تأتي هذه التقارير من <span dir="ltr">Google Play</span> لا من التطبيق.</p>
 
   <h2>حذف بياناتك</h2>
-  <p>يُحذف كل ما يحفظه التطبيق عند مسح بيانات التطبيق أو إلغاء تثبيته، ويشمل ذلك الفراغ ورمزه وسلة المحذوفات، لذا صدّر ما تريد الاحتفاظ به أولًا. وهناك استثناء واحد: بدءًا من أندرويد 11، قد تعرض شاشة إلغاء التثبيت في هاتفك خيار الاحتفاظ ببيانات التطبيق، فإن حدّدتَه بقيت البيانات على جهازك وعادت إلى التطبيق إذا أعدت تثبيته. ولحذفها لاحقًا، أعد تثبيت التطبيق ثم ألغِ تثبيته من جديد دون تحديد هذا الخيار. أما ملفاتك الأخرى فتبقى في مكانها.</p>
+  <p>يُحذف كل ما يحفظه التطبيق عند مسح بيانات التطبيق أو إلغاء تثبيته، ويشمل ذلك الفراغ ورمزه وسلة المحذوفات، لذا صدّر ما تريد الاحتفاظ به أولًا. أما الترجمات المحفوظة بجانب الفيديو فتبقى هناك كملفاتك الأخرى. وهناك استثناء واحد: بدءًا من أندرويد 11، قد تعرض شاشة إلغاء التثبيت في هاتفك خيار الاحتفاظ ببيانات التطبيق، فإن حدّدتَه بقيت البيانات على جهازك وعادت إلى التطبيق إذا أعدت تثبيته. ولحذفها لاحقًا، أعد تثبيت التطبيق ثم ألغِ تثبيته من جديد دون تحديد هذا الخيار. أما ملفاتك الأخرى فتبقى في مكانها.</p>
+  <p>لا يحتفظ المطوّر بأي بيانات عنك، فليس هناك ما تطلب من المطوّر حذفه. أما ما يتلقّاه <span dir="ltr">OpenSubtitles.com</span> و<span dir="ltr">Google</span> فيُحفظ وفق سياسة الخصوصية الخاصة بكل منهما.</p>
 
   <h2>الأطفال</h2>
-  <p>التطبيق غير موجّه للأطفال، ولا يجمع بيانات شخصية من أي شخص، بمن فيهم الأطفال.</p>
+  <p>التطبيق غير موجّه للأطفال. ولا يجمع المطوّر بيانات شخصية من أي شخص، بمن فيهم الأطفال؛ وراجع قسم <a href="#ar-subtitles">الترجمة النصية</a> لمعرفة ما يجمعه <span dir="ltr">ML Kit</span> من <span dir="ltr">Google</span> إذا استُخدمت الترجمة.</p>
 
   <h2>التغييرات على هذه السياسة</h2>
   <p>إذا تغيّرت هذه السياسة، تُنشر النسخة الجديدة في هذه الصفحة مع تاريخ «آخر تحديث» جديد.</p>
