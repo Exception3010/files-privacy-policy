@@ -73,7 +73,7 @@
       <dt>App</dt><dd>Exception for Android (<code>com.exception.filemanager</code>)</dd>
       <dt>Developer</dt><dd>Hazem Oukal</dd>
       <dt>Contact</dt><dd><a href="mailto:haex@gmail.com">haex@gmail.com</a></dd>
-      <dt>Last updated</dt><dd>12 December 2026</dd>
+      <dt>Last updated</dt><dd>14 December 2026</dd>
       <dt>See also</dt><dd><a href="terms.html">Terms of Service</a></dd>
     </dl>
   </div>
@@ -81,77 +81,69 @@
   <h2>The short version</h2>
   <div class="summary">
     <ul>
-      <li>The developer of Exception doesn't collect, sell or share your personal information. Two services the app uses receive some when you use them: OpenSubtitles.com gets your subtitle searches, and once you have used translation (opening it, or its language packs in Settings, counts), Google's ML Kit component collects an identifier for this installation and diagnostics; see <a href="#en-subtitles">Subtitles</a>.</li>
-      <li>If you buy Pro, Google Play handles the payment. The app and the developer never get your card or payment details; see <a href="#en-pro">Buying Pro</a>.</li>
-      <li>The app goes online when you ask it to find subtitles online or to translate them. Once the translation add-on is on your phone, Google's components may also send their own diagnostics to Google later, in the background. The app never uploads your files, and nothing in the Void ever goes online.</li>
-      <li>No ads, no tracking and no accounts, and no analytics of the app's own. Google's translation component reports diagnostics to Google after you have used it, and with the translation add-on installed Google's purchase component can do the same; see <a href="#en-subtitles">Subtitles</a> and <a href="#en-pro">Buying Pro</a>.</li>
-      <li>Your files, and everything the app learns about them, stay on your device unless you choose to share or export them.</li>
-      <li>Your Void PIN is never saved, and when the app asks you to confirm your screen lock, Android does the checking.</li>
+      <li>The developer doesn't collect, sell or share your personal information. There are no accounts, no tracking and no analytics of the app's own.</li>
+      <li>Your files stay on your phone unless you share or export them. Nothing in the Void ever goes online.</li>
+      <li>Two services receive some data if you use them: OpenSubtitles.com gets your subtitle searches, and Google's ML Kit, once you use translation, collects an identifier for this installation and diagnostics. See <a href="#en-subtitles">Subtitles</a>.</li>
+      <li>Google Play handles the payment for Pro. The app and the developer never get your card or payment details. See <a href="#en-pro">Buying Pro</a>.</li>
     </ul>
   </div>
 
   <h2>What the app accesses, and why</h2>
-  <p><strong>Your files and media.</strong> To find, group, show and manage your files: browse, open, share, rename, copy, move and delete them. On Android 11 and newer, All files access lets the app manage all of your files; without it, the app can only show photos, videos and audio. On older Android versions, the storage permission covers all files.</p>
-  <p><strong>Which apps are installed.</strong> To show the right name and icon on each group, the app checks whether the apps your files came from are installed. When you open a file in another app, Exception asks Android which installed apps can open that kind of file and which one you set as the default, so it can hand the file straight to that app and leave itself out of the list. The answer stays on your device and isn't stored. The app doesn't access other apps' private data.</p>
-  <p><strong>Fingerprint or face unlock (optional).</strong> You can let a fingerprint (or, on phones that support it, your face) open the Void in place of your PIN. Android checks it; the app never receives biometric data, only whether the check succeeded. To make this work, a second copy of the Void's key is sealed with a key that Android keeps for the app and releases only after a successful check. Android invalidates that key when the fingerprints on your phone change, so the copy can no longer be opened and the shortcut switches off until you turn it back on. Your PIN keeps working regardless.</p>
-  <p><strong>Your screen lock (only when setting or changing the Void PIN).</strong> If your phone has a screen lock, Android asks you to confirm it before you set or change the Void PIN: the PIN, pattern or password you unlock the phone with, or a fingerprint or face. Android performs the check itself. The app never sees your screen-lock credential and only learns whether the check passed. This confirmation can't open the Void and can't recover a forgotten Void PIN.</p>
-  <p><strong>Installing APK files.</strong> When you tap an APK file, the app hands it to the system installer, which asks you to confirm. The app can't install anything by itself.</p>
-  <p><strong>Files you open from other apps.</strong> When you choose Exception to open a photo, video or audio file from another app, Exception shows or plays that file, one at a time. A file stored on your device is opened where it is, as if you had tapped it in Exception: it continues from where you stopped, and where you stop is remembered the same way. A file that reaches Exception only as a link from the app that sent it, such as an email attachment, is read through that link while it is open: Exception makes no copy of it and doesn't remember where you stopped.</p>
+  <ul>
+    <li><strong>Your files and media</strong>, to find, group, show and manage them. On Android 11 and newer, All files access covers all of your files; without it the app only shows photos, videos and audio. On older versions, the storage permission covers all files.</li>
+    <li><strong>Which apps are installed</strong>, to show the right name and icon on each group and to offer apps that can open a file. The app can't read other apps' private data.</li>
+    <li><strong>Fingerprint or face unlock</strong>, only if you turn it on for the Void. Android does the check; the app learns only whether it succeeded, and never receives biometric data.</li>
+    <li><strong>Your screen lock</strong>, only when you set or change the Void PIN. Android does this check too, and the app never sees your screen-lock PIN, pattern or password.</li>
+    <li><strong>Installing APK files.</strong> The app hands the file to Android's installer, which asks you to confirm.</li>
+    <li><strong>Files you open from other apps.</strong> Exception shows or plays the file you chose. If it's stored on your device, the app may remember where you stopped. If it arrives only as a link, such as an email attachment, the app makes no copy and remembers nothing.</li>
+  </ul>
 
   <h2>What the app stores on your device</h2>
-  <p>All of this is kept in the app's private storage, which other apps can't access.</p>
+  <p>All of this is in the app's private storage, which other apps can't access.</p>
   <ul>
-    <li><strong>A file index:</strong> file names, locations, sizes, dates, the lengths of videos and sound files and which app each file came from, so groups load quickly. It's rebuilt by scanning your storage. Files you mark as favorites are noted here too.</li>
-    <li><strong>Settings and customisations:</strong> your groups, including any you merged, their names, icons you chose, their order and the order of sections inside them, layouts, quick access, the short-video and resume lengths, and which apps you chose to show in Shorts and Videos, and your subtitle language and size.</li>
-    <li><strong>Playlists:</strong> their names and the locations of the videos and sound files in them, in the order you put them. Files in the Void are never added to a playlist.</li>
-    <li><strong>Subtitles:</strong> copies of subtitle files you choose for a video, and subtitles you download or translate when they can't be saved next to the video. Subtitles that can be saved next to the video are saved there, like any other file of yours.</li>
-    <li><strong>Translation language packs:</strong> the languages you have translated subtitles to or from, about 30 MB each. You can remove them in Settings, under Subtitles.</li>
-    <li><strong>Playback positions:</strong> where you stopped in each video and each sound file, so it can continue from there.</li>
-    <li><strong>Proof of purchase:</strong> only if you have Pro, the receipt Google Play signed for it: the order number, the product, the time of purchase and a purchase token, which is a code that identifies the purchase to Google Play. With it the app knows that Pro is on while you are offline. It's removed when Google Play reports that the account no longer owns Pro, for example after a refund.</li>
-    <li><strong>The Recycle bin:</strong> files you delete are kept for 30 days so you can restore them, then removed the next time you open the app. You can restore or delete them sooner.</li>
-    <li><strong>The Void:</strong> files you lock are moved inside the app and always encrypted with AES-256-GCM, using a random key that is itself locked with a key derived from your PIN (PBKDF2-HMAC-SHA256). The Void asks you to choose a PIN before the first file goes in, and nothing can be moved into it without one. Your PIN itself is never saved. Changing the PIN re-locks the key, not the files.</li>
+    <li><strong>A file index:</strong> names, locations, sizes, dates and lengths of your files, the app each came from, and your favorites.</li>
+    <li><strong>Your settings, groups and playlists,</strong> and where you stopped in videos and sound files.</li>
+    <li><strong>Subtitles</strong> you choose, download or translate, when they can't be saved next to the video, and the translation language packs you use.</li>
+    <li><strong>Proof of purchase,</strong> if you have Pro: the receipt signed by Google Play, with the order number, the product, the time and a purchase token that identifies the purchase. It's removed when Google Play reports that the account no longer owns Pro.</li>
+    <li><strong>The Recycle bin:</strong> files you delete, for 30 days. They're then removed the next time you open the app.</li>
+    <li><strong>The Void:</strong> files you lock, encrypted with AES-256-GCM. The key is random and is itself locked with a key derived from your PIN (PBKDF2-HMAC-SHA256). If you use fingerprint or face unlock, a second copy of the key is sealed by Android. Your PIN is never saved.</li>
   </ul>
-  <p class="warning">If you forget your PIN, the files in the Void can't be decrypted, and the developer can't help: there's no reset, no recovery key and no backdoor. If fingerprint unlock is on, it will still open the Void until the fingerprints on your phone change, but the PIN can't be changed without the current one. Use that time to put your files back or export them; the only way to start again is to clear the app's storage, which deletes everything still in the Void.</p>
+  <p class="warning">If you forget your Void PIN, the developer can't help: there's no reset, no recovery key and no backdoor. Fingerprint unlock, if it's on, works only until the fingerprints on your phone change, so put your files back or export them before then.</p>
+
+  <h2 id="en-subtitles">Subtitles</h2>
+  <p>The app itself goes online only for subtitles, and only when you start it. None of this is available for videos in the Void.</p>
+  <ul>
+    <li><strong>Searching online</strong> sends OpenSubtitles.com the text in the search box (which starts as the video's file name, and which you can change), the languages you picked, and a 16-character fingerprint worked out from the video's size and its first and last 64 KB. Downloading sends which subtitle you chose. OpenSubtitles also sees your IP address, as any website does. It handles this under the privacy policy on <a href="https://www.opensubtitles.com">its site</a>.</li>
+    <li><strong>Translating</strong> runs on your phone with Google's ML Kit, and the subtitle text is never sent anywhere. ML Kit is an add-on that Google Play downloads when you first ask for it; you can remove it in Settings. Each language pack is downloaded from Google. Translations are powered by Google Translate.</li>
+    <li><strong>ML Kit's diagnostics.</strong> Once you have used translation, or opened its window or its list of language packs, ML Kit may send Google your device's make, model and Android version, the app's name and version, an identifier for this installation, performance figures, error codes and the pair of languages. It sends them later, in the background, possibly with the app closed. They never include the subtitle text, your files or anything from the Void. See <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure</a>.</li>
+  </ul>
+
+  <h2 id="en-pro">Buying Pro</h2>
+  <p>Pro is a one-time purchase that Google Play handles under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+  <ul>
+    <li><strong>What the app gets:</strong> the price to show you and, once you have bought Pro, the signed receipt. The receipt stays on your phone; the app gives its purchase token only to Google Play, to confirm the purchase. It never sees your name, card or payment details.</li>
+    <li><strong>Checking for Pro:</strong> when you open the app or come back to it, it asks Google Play on your phone whether your account owns Pro. While a payment is waiting to clear, it also asks about twice a day in the background.</li>
+    <li><strong>What the developer gets:</strong> Google Play shows the developer each order, for example its number, date, amount and the buyer's country, but never card or payment details. The developer uses this for refunds, questions, accounts and taxes.</li>
+    <li><strong>Google's purchase component</strong> sends no diagnostics in the app as you install it. While the translation add-on is installed, it may send Google the same kind of diagnostics as ML Kit does, and never your files or anything from the Void.</li>
+  </ul>
 
   <h2>When data leaves your device</h2>
-  <p>Only when you make it happen:</p>
+  <p>Besides what <a href="#en-subtitles">Subtitles</a> and <a href="#en-pro">Buying Pro</a> describe above, data leaves your device only in these cases:</p>
   <ul>
-    <li><strong>Sharing:</strong> files are sent to the app you pick.</li>
-    <li><strong>Opening with another app:</strong> the file is handed to the app you choose. For videos, the point where you stopped may be passed along so playback continues, and that app may report back where you stopped.</li>
-    <li><strong>Exporting from the Void:</strong> files are copied to the folder you choose.</li>
+    <li><strong>When you share a file, open it in another app or export it from the Void,</strong> it goes to the app or folder you choose. For videos, the point where you stopped may go along.</li>
+    <li><strong>Android backup.</strong> If backup is on, Android may copy the app's settings and customisations to your Google account or to a new phone. The Void and its keys, the Recycle bin, the file index with your own groups, favorites and playlists, playback positions, subtitle files, the proof of purchase and ML Kit's identifier and diagnostics are left out. The developer can't see backups.</li>
+    <li><strong>Crash reports.</strong> If your device settings allow it, Google Play may give the developer reports about crashes and freezes that don't identify you.</li>
   </ul>
-
-  <h3 id="en-subtitles">Subtitles</h3>
-  <p>These are the only features for which the app itself uses the internet; a purchase goes through the Google Play app. Each begins only when you start it yourself, from a video's Subtitles menu or from the translation add-on and the list of language packs in Settings. The only thing that can be sent later on its own is diagnostics from Google's components: ML Kit's, described below, and those of the purchase component, described under <a href="#en-pro">Buying Pro</a>. None of them is available for a video in the Void, and nothing from the Void is ever sent anywhere.</p>
-  <ul>
-    <li><strong>Searching for subtitles online.</strong> The search goes to <a href="https://www.opensubtitles.com">OpenSubtitles.com</a>. It sends the text in the search box (which starts as the video's file name, and which you can change), the languages you picked, and a fingerprint of the video: a 16-character number worked out from the file's size and its first and last 64 KB, which helps find subtitles made for that exact release but contains none of the picture or sound. Downloading a subtitle sends which one you chose. OpenSubtitles also sees your IP address, as any website does. You don't sign in, and the app sends nothing else about you. OpenSubtitles handles this data under its own privacy policy.</li>
-    <li><strong>Translating subtitles.</strong> Translation runs on your phone using Google's ML Kit, and the subtitle text is never sent anywhere. ML Kit is not part of the app as you install it: it is an add-on of about 7 MB that Google Play downloads the first time you ask to translate a subtitle or install it from Settings, and you can remove it again in Settings. Until then none of ML Kit is on your phone, so nothing of it runs or sends anything. The first time you translate to or from a language, the app downloads that language pack from Google, about 30 MB (over Wi-Fi or another unmetered network only, unless you untick the box). Translations are powered by Google Translate. Once you have used ML Kit (translating, opening the Translate dialog, which works out the subtitle's language, or opening the list of language packs in Settings), it may send Google diagnostic and usage information. It keeps this on the phone and sends it later in the background, possibly after you have closed the dialog or the app, whenever the phone is online. The information is your device's make, model and Android version, the app's name and version, an identifier for this installation, performance figures such as how long a translation took and error codes, and the pair of languages translated. It never includes the subtitle text, your files or anything from the Void. Google says it uses this to maintain and improve ML Kit and doesn't pass it to third parties; see <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure</a>.</li>
-  </ul>
-
-  <h3 id="en-pro">Buying Pro</h3>
-  <p>Pro is a one-time purchase, and Google Play handles all of it under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
-  <ul>
-    <li><strong>What the app gets.</strong> The app never sees your card or payment details or your name. Google Play gives it the price to show you and, once you have bought Pro, the signed receipt described above. The receipt stays on your phone; the app passes its purchase token back to the Google Play app to confirm that the purchase arrived, and sends it nowhere else.</li>
-    <li><strong>Checking for Pro.</strong> Each time you open the app or come back to it, it asks the Google Play app on your phone whether your account owns Pro. That is how a purchase made on another phone, or a refund, is noticed. While a payment you made is still waiting to clear, the app also asks about twice a day in the background, so that the purchase can be completed. The check sends nothing to the developer.</li>
-    <li><strong>What the developer gets.</strong> Google Play shows the developer the orders for Pro, as it does for every app that sells something: for example the order number, the product, the date, the amount and the buyer's country. This never includes card or payment details. The developer uses it for refunds, questions about a purchase, and accounts and taxes.</li>
-    <li><strong>Diagnostics of Google's purchase component.</strong> The component the app uses to talk to Google Play can send Google diagnostics about itself, such as which request it made and any error code. The part that sends them is left out of the app as you install it, so nothing is sent. The translation add-on contains that same part, because ML Kit needs it. While the add-on is installed, the purchase component may therefore send its diagnostics to Google too, in the same way and with the same kind of information about your device and the app as ML Kit does. They never include your files or anything from the Void.</li>
-  </ul>
-
-  <p><strong>Android backup.</strong> If backup is turned on for your device, Android may copy the app's settings and customisations, including group names, icons you chose and your Shorts and Videos app choices, to your Google account, or to a new phone when you transfer your data. The Void, its keys, the Recycle bin, the file index, your playback positions, the subtitle files the app keeps, the proof of purchase, and ML Kit's installation identifier and unsent diagnostics are always left out; because custom groups, files you added to groups by hand, your favorites and your playlists are stored in the file index, they stay on the phone too. Backups are handled by Google under Google's privacy policy, and the developer can't see them.</p>
-  <p><strong>Crash reports.</strong> If your device settings allow it, Google Play may give the developer reports about crashes and freezes that don't identify you. These come from Google Play, not from the app.</p>
 
   <h2>Deleting your data</h2>
-  <p>Everything the app stores is deleted when you clear the app's storage or uninstall it. That includes the Void, its PIN and the Recycle bin, so export anything you want to keep first. Subtitles saved next to a video stay there, as your other files do. There is one exception: from Android 11, your phone's uninstall screen may offer to keep the app's data. If you tick that box, the data stays on your device and is used again if you reinstall the app. To delete it later, reinstall the app and uninstall it again without ticking the box. Your other files stay where they are.</p>
-  <p>The app sends the developer no data about you, so there is nothing of that kind to ask the developer to delete. If you bought Pro, Google keeps the order and shows it to the developer as described under <a href="#en-pro">Buying Pro</a>; deleting the app doesn't delete the order or the purchase. What OpenSubtitles.com and Google receive is kept under their own privacy policies.</p>
+  <p>Clearing the app's storage or uninstalling it deletes everything the app stores, including the Void and the Recycle bin, so export what you want to keep first. From Android 11, the uninstall screen may offer to keep the app's data; if you tick that box, the data stays on your device until you reinstall the app and uninstall it without the tick. Your other files stay where they are.</p>
+  <p>The app sends the developer no data about you, so there is nothing of that kind to delete. Google keeps orders for Pro, and deleting the app doesn't delete them. OpenSubtitles.com and Google keep what they receive under their own privacy policies.</p>
 
   <h2>Children</h2>
-  <p>Exception isn't directed at children. The app sends the developer no personal data from anyone, including children; see <a href="#en-subtitles">Subtitles</a> for what Google's ML Kit collects if translation is used, and <a href="#en-pro">Buying Pro</a> for what Google Play shows the developer about a purchase.</p>
+  <p>Exception isn't directed at children. The app sends the developer no personal data from anyone. See <a href="#en-subtitles">Subtitles</a> for what OpenSubtitles.com and Google's ML Kit receive, and <a href="#en-pro">Buying Pro</a> for what the developer sees about a purchase.</p>
 
-  <h2>Changes to this policy</h2>
-  <p>If this policy changes, the new version will be posted on this page with a new "Last updated" date.</p>
-
-  <h2>Contact</h2>
-  <p>Questions about this policy or your privacy: <a href="mailto:haex@gmail.com">haex@gmail.com</a></p>
+  <h2>Changes and contact</h2>
+  <p>A new version of this policy will be posted on this page with a new "Last updated" date. Questions: <a href="mailto:haex@gmail.com">haex@gmail.com</a></p>
 </article>
 
 <article id="ar" lang="ar" dir="rtl">
@@ -160,9 +152,9 @@
   <div class="meta">
     <dl>
       <dt>التطبيق</dt><dd>Exception لأندرويد (<code dir="ltr">com.exception.filemanager</code>)</dd>
-      <dt>المطوّر</dt><dd><bdi>Hazem Oukal</bdi></dd>
+      <dt>المطوّر</dt><dd>Hazem Oukal</dd>
       <dt>التواصل</dt><dd><a href="mailto:haex@gmail.com" dir="ltr">haex@gmail.com</a></dd>
-      <dt>آخر تحديث</dt><dd>12 ديسمبر 2026</dd>
+      <dt>آخر تحديث</dt><dd>14 ديسمبر 2026</dd>
       <dt>انظر أيضًا</dt><dd><a href="terms.html#ar">شروط الخدمة</a></dd>
     </dl>
   </div>
@@ -170,77 +162,69 @@
   <h2>باختصار</h2>
   <div class="summary">
     <ul>
-      <li>لا يجمع مطوّر تطبيق Exception معلوماتك الشخصية، ولا يبيعها، ولا يشاركها. لكن خدمتين يستخدمهما التطبيق تتلقّيان بعضها حين تستخدمهما: يتلقّى <span dir="ltr">OpenSubtitles.com</span> عمليات بحثك عن ترجمة نصية، وبعد أن تستخدم الترجمة (ويُحسب من ذلك فتحها، أو فتح حزم لغاتها في الإعدادات) يجمع مكوّن <span dir="ltr">ML Kit</span> من <span dir="ltr">Google</span> معرّفًا لهذا التثبيت وبيانات تشخيصية؛ راجع قسم <a href="#ar-subtitles">الترجمة النصية</a>.</li>
-      <li>إذا اشتريت <span dir="ltr">Pro</span>، يتولى <span dir="ltr">Google Play</span> الدفع. ولا يتلقى التطبيق ولا المطوّر بيانات بطاقتك أو بيانات الدفع أبدًا؛ راجع قسم <a href="#ar-pro">شراء <span dir="ltr">Pro</span></a>.</li>
-      <li>يتصل التطبيق بالإنترنت حين تطلب منه البحث عن ترجمة نصية على الإنترنت أو ترجمتها إلى لغة أخرى. وبعد أن تصبح إضافة الترجمة على هاتفك، قد ترسل مكوّنات <span dir="ltr">Google</span> أيضًا بياناتها التشخيصية إلى <span dir="ltr">Google</span> لاحقًا في الخلفية. ولا يرفع التطبيق ملفاتك أبدًا، ولا يصل شيء مما في الفراغ إلى الإنترنت.</li>
-      <li>لا إعلانات، ولا تتبّع، ولا حسابات، ولا تحليلات خاصة بالتطبيق. أما مكوّن الترجمة من <span dir="ltr">Google</span> فيرسل إلى <span dir="ltr">Google</span> بيانات تشخيصية بعد أن تستخدمه، وقد يفعل مكوّن الشراء من <span dir="ltr">Google</span> ذلك أيضًا ما دامت إضافة الترجمة مثبّتة؛ راجع قسمي <a href="#ar-subtitles">الترجمة النصية</a> و<a href="#ar-pro">شراء <span dir="ltr">Pro</span></a>.</li>
-      <li>تبقى ملفاتك وكل ما يعرفه التطبيق عنها على جهازك، إلا إذا اخترت مشاركتها أو تصديرها.</li>
-      <li>لا يُحفظ رمز الفراغ أبدًا، وعندما يطلب التطبيق تأكيد قفل شاشتك فإن أندرويد هو من يتحقق منه.</li>
+      <li>لا يجمع المطوّر معلوماتك الشخصية، ولا يبيعها، ولا يشاركها. وليس في التطبيق حسابات ولا تتبّع ولا تحليلات خاصة به.</li>
+      <li>تبقى ملفاتك على هاتفك إلا إذا شاركتها أو صدّرتها. ولا يصل شيء مما في الفراغ إلى الإنترنت أبدًا.</li>
+      <li>تتلقّى خدمتان بعض البيانات إذا استخدمتهما: يتلقّى OpenSubtitles.com عمليات بحثك عن ترجمة نصية، ويجمع ML Kit من Google، بعد أن تستخدم الترجمة إلى لغة أخرى، معرّفًا لهذا التثبيت وبيانات تشخيصية. راجع <a href="#ar-subtitles">الترجمة النصية</a>.</li>
+      <li>يتولى Google Play الدفع مقابل Pro. ولا يتلقى التطبيق ولا المطوّر بيانات بطاقتك أو بيانات الدفع أبدًا. راجع <a href="#ar-pro">شراء Pro</a>.</li>
     </ul>
   </div>
 
   <h2>ما يصل إليه التطبيق ولماذا</h2>
-  <p><strong>ملفاتك ووسائطك.</strong> للعثور على ملفاتك وتجميعها وعرضها وإدارتها: تصفّحها وفتحها ومشاركتها وإعادة تسميتها ونسخها ونقلها وحذفها. في أندرويد 11 والإصدارات الأحدث، يتيح إذن الوصول إلى جميع الملفات للتطبيق إدارة كل ملفاتك، وبدونه يعرض الصور والفيديوهات والملفات الصوتية فقط. أما في إصدارات أندرويد الأقدم فيشمل إذن التخزين كل الملفات.</p>
-  <p><strong>التطبيقات المثبّتة.</strong> ليعرض الاسم والأيقونة الصحيحين على كل مجموعة، يتحقق التطبيق مما إذا كانت التطبيقات التي جاءت منها ملفاتك مثبّتة. وعندما تفتح ملفًا في تطبيق آخر، يسأل تطبيق Exception أندرويد عن التطبيقات المثبّتة التي تستطيع فتح هذا النوع من الملفات، وعن التطبيق الذي اخترته افتراضيًا له، ليسلّم الملف إلى ذلك التطبيق مباشرةً ويستبعد نفسه من القائمة. وتبقى الإجابة على جهازك ولا تُحفظ. ولا يصل التطبيق إلى البيانات الخاصة بالتطبيقات الأخرى.</p>
-  <p><strong>فتح القفل بالبصمة أو الوجه (اختياري).</strong> يمكنك السماح لبصمتك (أو لوجهك في الهواتف التي تدعم ذلك) بفتح الفراغ بدلًا من الرمز. يتحقق أندرويد منها، ولا يتلقى التطبيق أي بيانات حيوية، بل يعرف فقط هل نجح التحقق. ولإتمام ذلك تُحفظ نسخة ثانية من مفتاح الفراغ مختومةً بمفتاح يحتفظ به أندرويد للتطبيق ولا يُطلقه إلا بعد تحقق ناجح. ويُبطل أندرويد ذلك المفتاح عندما تتغيّر بصمات هاتفك، فلا يمكن فتح تلك النسخة بعدها ويتوقف الاختصار حتى تعيد تفعيله. ويبقى رمزك يعمل في كل الأحوال.</p>
-  <p><strong>قفل شاشتك (عند تعيين رمز الفراغ أو تغييره فقط).</strong> إذا كان لهاتفك قفل شاشة، يطلب منك أندرويد تأكيده قبل تعيين رمز الفراغ أو تغييره: رمز <span dir="ltr">PIN</span> أو النقش أو كلمة المرور التي تفتح بها الهاتف، أو البصمة أو الوجه. يُجري أندرويد التحقق بنفسه، ولا يرى التطبيق بيانات قفل الشاشة أبدًا، بل يعرف فقط هل نجح التحقق. ولا يفتح هذا التأكيد الفراغ، ولا يستعيد رمزًا نسيته.</p>
-  <p><strong>تثبيت ملفات <span dir="ltr">APK</span>.</strong> عند النقر على ملف <span dir="ltr">APK</span>، يسلّمه التطبيق إلى مثبّت الحزم في النظام الذي يطلب منك التأكيد. لا يستطيع التطبيق تثبيت أي شيء بنفسه.</p>
-  <p><strong>الملفات التي تفتحها من تطبيقات أخرى.</strong> عندما تختار تطبيق Exception لفتح صورة أو فيديو أو ملف صوتي من تطبيق آخر، يعرض التطبيق ذلك الملف أو يشغّله، ملفًا واحدًا في كل مرة. ويُفتح الملف المحفوظ على جهازك من مكانه كما لو نقرت عليه في تطبيق Exception: يُكمل من حيث توقفت، ويُحفظ موضع توقفك بالطريقة نفسها. أما الملف الذي لا يصل إلى تطبيق Exception إلا رابطًا من التطبيق الذي أرسله، كمرفق في بريد إلكتروني، فيُقرأ عبر ذلك الرابط ما دام مفتوحًا: لا ينسخه تطبيق Exception، ولا يحفظ موضع توقفك فيه.</p>
+  <ul>
+    <li><strong>ملفاتك ووسائطك،</strong> للعثور عليها وتجميعها وعرضها وإدارتها. في أندرويد 11 والأحدث، يشمل إذن الوصول إلى جميع الملفات كل ملفاتك، وبدونه يعرض التطبيق الصور والفيديوهات والملفات الصوتية فقط. وفي الإصدارات الأقدم يشمل إذن التخزين كل الملفات.</li>
+    <li><strong>التطبيقات المثبّتة،</strong> ليعرض الاسم والأيقونة الصحيحين على كل مجموعة، وليقترح التطبيقات التي تستطيع فتح الملف. ولا يستطيع قراءة البيانات الخاصة بالتطبيقات الأخرى.</li>
+    <li><strong>فتح القفل بالبصمة أو الوجه،</strong> فقط إذا فعّلته للفراغ. يُجري أندرويد التحقق، ولا يعرف التطبيق إلا هل نجح، ولا يتلقى أي بيانات حيوية أبدًا.</li>
+    <li><strong>قفل شاشتك،</strong> فقط عند تعيين رمز الفراغ أو تغييره. يُجري أندرويد هذا التحقق أيضًا، ولا يرى التطبيق رمز شاشتك أو نقشها أو كلمة مرورها أبدًا.</li>
+    <li><strong>تثبيت ملفات APK.</strong> يسلّم التطبيق الملف إلى مثبّت أندرويد، وهو يطلب منك التأكيد.</li>
+    <li><strong>الملفات التي تفتحها من تطبيقات أخرى.</strong> يعرض التطبيق الملف الذي اخترته أو يشغّله. فإن كان محفوظًا على جهازك فقد يحفظ التطبيق موضع توقفك فيه. وإن لم يصل إلا رابطًا، كمرفق في بريد إلكتروني، فلا ينسخه التطبيق ولا يحفظ عنه شيئًا.</li>
+  </ul>
 
   <h2>ما يحفظه التطبيق على جهازك</h2>
   <p>يُحفظ كل ذلك في مساحة التطبيق الخاصة التي لا تستطيع التطبيقات الأخرى الوصول إليها.</p>
   <ul>
-    <li><strong>فهرس الملفات:</strong> أسماء الملفات ومواقعها وأحجامها وتواريخها ومدد الفيديو والملفات الصوتية والتطبيق الذي جاء منه كل ملف، لتظهر المجموعات بسرعة. ويُعاد بناؤه بفحص مساحة التخزين. وتُسجَّل فيه أيضًا الملفات التي تضعها في المفضلة.</li>
-    <li><strong>الإعدادات والتخصيصات:</strong> مجموعاتك، ومنها ما دمجته، وأسماؤها والأيقونات التي اخترتها وترتيبها وترتيب الأقسام داخلها وطرق عرضها والوصول السريع ومدة المقاطع القصيرة وحد استئناف الفيديو والتطبيقات التي اخترت إظهارها في المقاطع القصيرة والفيديوهات، ولغة الترجمة النصية وحجمها.</li>
-    <li><strong>قوائم التشغيل:</strong> أسماؤها ومواقع الفيديوهات والملفات الصوتية التي فيها، بالترتيب الذي وضعتها به. ولا تُضاف ملفات الفراغ إلى أي قائمة تشغيل أبدًا.</li>
-    <li><strong>الترجمة النصية:</strong> نسخ من ملفات الترجمة النصية التي تختارها لفيديو، والترجمات التي تنزّلها أو تترجمها إذا تعذّر حفظها بجانب الفيديو. أما ما أمكن حفظه بجانب الفيديو فيُحفظ هناك ككل ملفاتك الأخرى.</li>
-    <li><strong>حزم لغات الترجمة:</strong> اللغات التي ترجمت الترجمة النصية منها أو إليها، نحو 30 ميغابايت لكل منها. ويمكنك إزالتها من الإعدادات، في قسم الترجمة النصية.</li>
-    <li><strong>مواضع التشغيل:</strong> أين توقفت في كل فيديو وكل ملف صوتي، ليُكمل من هناك.</li>
-    <li><strong>إثبات الشراء:</strong> فقط إذا كان لديك <span dir="ltr">Pro</span>، الإيصال الذي وقّعه <span dir="ltr">Google Play</span>: رقم الطلب والمنتج ووقت الشراء ورمز الشراء، وهو رمز يعرّف عملية الشراء لدى <span dir="ltr">Google Play</span>. وبه يعرف التطبيق أن <span dir="ltr">Pro</span> مفعّل وأنت غير متصل بالإنترنت. ويُزال عندما يفيد <span dir="ltr">Google Play</span> بأن الحساب لم يعد يملك <span dir="ltr">Pro</span>، بعد استرداد المبلغ مثلًا.</li>
-    <li><strong>سلة المحذوفات:</strong> تُحفظ الملفات التي تحذفها 30 يومًا لتتمكن من استعادتها، ثم تُزال في المرة التالية التي تفتح فيها التطبيق. ويمكنك استعادتها أو حذفها قبل ذلك.</li>
-    <li><strong>الفراغ:</strong> تُنقل الملفات التي تقفلها إلى داخل التطبيق وتُشفَّر دائمًا بخوارزمية <span dir="ltr">AES-256-GCM</span> بمفتاح عشوائي يُقفل هو نفسه بمفتاح مستخرج من رمزك بخوارزمية <span dir="ltr">PBKDF2-HMAC-SHA256</span>. يطلب الفراغ اختيار رمز قبل نقل أول ملف إليه، ولا يمكن نقل أي شيء إليه من دونه. لا يُحفظ رمزك نفسه أبدًا. وتغيير الرمز يعيد قفل المفتاح لا الملفات.</li>
+    <li><strong>فهرس الملفات:</strong> أسماء ملفاتك ومواقعها وأحجامها وتواريخها ومددها، والتطبيق الذي جاء منه كل ملف، وملفاتك المفضلة.</li>
+    <li><strong>إعداداتك ومجموعاتك وقوائم التشغيل،</strong> ومواضع توقفك في الفيديوهات والملفات الصوتية.</li>
+    <li><strong>الترجمة النصية</strong> التي تختارها أو تنزّلها أو تترجمها إذا تعذّر حفظها بجانب الفيديو، وحزم لغات الترجمة التي تستخدمها.</li>
+    <li><strong>إثبات الشراء،</strong> إذا كان لديك Pro: الإيصال الذي وقّعه Google Play، وفيه رقم الطلب والمنتج والوقت ورمز شراء يعرّف العملية. ويُزال عندما يفيد Google Play بأن الحساب لم يعد يملك Pro.</li>
+    <li><strong>سلة المحذوفات:</strong> الملفات التي تحذفها، مدة 30 يومًا، ثم تُزال في المرة التالية التي تفتح فيها التطبيق.</li>
+    <li><strong>الفراغ:</strong> الملفات التي تقفلها، مشفّرةً بخوارزمية AES-256-GCM. والمفتاح عشوائي، ويُقفل هو نفسه بمفتاح مستخرج من رمزك بخوارزمية PBKDF2-HMAC-SHA256. وإذا استخدمت البصمة أو الوجه، يختم أندرويد نسخة ثانية من المفتاح. ولا يُحفظ رمزك أبدًا.</li>
   </ul>
-  <p class="warning">إن نسيت رمزك فلن يمكن فك تشفير ملفات الفراغ، ولا يستطيع المطوّر مساعدتك: لا توجد إعادة تعيين ولا مفتاح استرداد ولا باب خلفي. وإذا كان الفتح بالبصمة مفعّلًا فسيبقى يفتح الفراغ إلى أن تتغيّر بصمات هاتفك، لكن لا يمكن تغيير الرمز من دون الرمز الحالي. استغلّ ذلك الوقت لإرجاع ملفاتك أو تصديرها؛ فالسبيل الوحيد للبدء من جديد هو مسح بيانات التطبيق، وهو ما يحذف كل ما بقي في الفراغ.</p>
+  <p class="warning">إن نسيت رمز الفراغ فلا يستطيع المطوّر مساعدتك: لا توجد إعادة تعيين ولا مفتاح استرداد ولا باب خلفي. والفتح بالبصمة، إن كان مفعّلًا، لا يبقى يعمل إلا إلى أن تتغيّر بصمات هاتفك، فأرجع ملفاتك أو صدّرها قبل ذلك.</p>
+
+  <h2 id="ar-subtitles">الترجمة النصية</h2>
+  <p>لا يتصل التطبيق نفسه بالإنترنت إلا من أجل الترجمة النصية، وفقط حين تبدأ ذلك بنفسك. ولا يتاح شيء من هذا لفيديوهات الفراغ.</p>
+  <ul>
+    <li><strong>البحث على الإنترنت</strong> يرسل إلى OpenSubtitles.com النص الموجود في مربع البحث (ويبدأ باسم ملف الفيديو، ويمكنك تغييره)، واللغات التي اخترتها، وبصمة من 16 خانة تُحسب من حجم الفيديو ومن أول 64 كيلوبايت منه وآخر 64 كيلوبايت. وعند التنزيل يُرسل ما يحدّد الترجمة النصية التي اخترتها. ويرى OpenSubtitles أيضًا عنوان IP الخاص بك كما يراه أي موقع. ويتعامل مع ذلك وفق سياسة الخصوصية في <a href="https://www.opensubtitles.com">موقعه</a>.</li>
+    <li><strong>الترجمة إلى لغة أخرى</strong> تجري على هاتفك باستخدام ML Kit من Google، ولا يُرسل نص الترجمة إلى أي مكان. وML Kit إضافة ينزّلها Google Play حين تطلبها أول مرة، ويمكنك إزالتها من الإعدادات. وتُنزَّل كل حزمة لغة من Google. والترجمات مدعومة من Google Translate.</li>
+    <li><strong>البيانات التشخيصية من ML Kit.</strong> بعد أن تستخدم الترجمة إلى لغة أخرى، أو تفتح نافذتها أو قائمة حزم لغاتها، قد يرسل ML Kit إلى Google اسم الشركة المصنّعة لجهازك وطرازه وإصدار أندرويد، واسم التطبيق وإصداره، ومعرّفًا لهذا التثبيت، وأرقامًا عن الأداء، ورموز الأخطاء، وزوج اللغتين. ويرسلها لاحقًا في الخلفية، وقد يكون التطبيق مغلقًا. ولا تتضمن أبدًا نص الترجمة ولا ملفاتك ولا أي شيء من الفراغ. راجع <a href="https://developers.google.com/ml-kit/android-data-disclosure">إفصاح Google عن بيانات ML Kit</a>.</li>
+  </ul>
+
+  <h2 id="ar-pro">شراء Pro</h2>
+  <p>Pro عملية شراء لمرة واحدة، يتولاها Google Play وفق <a href="https://policies.google.com/privacy">سياسة الخصوصية لدى Google</a>.</p>
+  <ul>
+    <li><strong>ما يتلقاه التطبيق:</strong> السعر ليعرضه لك، وبعد أن تشتري Pro الإيصالُ الموقّع. ويبقى الإيصال على هاتفك، ولا يسلّم التطبيق رمز الشراء إلا إلى Google Play لتأكيد العملية. ولا يرى اسمك ولا بيانات بطاقتك أو الدفع أبدًا.</li>
+    <li><strong>التحقق من Pro:</strong> عندما تفتح التطبيق أو تعود إليه، يسأل Google Play على هاتفك هل يملك حسابك Pro. وما دامت دفعة لم تكتمل بعد، يسأل أيضًا نحو مرتين في اليوم في الخلفية.</li>
+    <li><strong>ما يتلقاه المطوّر:</strong> يعرض Google Play للمطوّر كل طلب، مثل رقمه وتاريخه ومبلغه وبلد المشتري، ولا يعرض بيانات البطاقة أو الدفع أبدًا. ويستخدمها المطوّر لاسترداد الأموال والرد على الأسئلة وللمحاسبة والضرائب.</li>
+    <li><strong>مكوّن الشراء من Google</strong> لا يرسل بيانات تشخيصية في التطبيق كما تثبّته. لكن ما دامت إضافة الترجمة مثبّتة، فقد يرسل إلى Google النوع نفسه من البيانات التشخيصية الذي يرسله ML Kit، ولا يرسل أبدًا ملفاتك ولا أي شيء من الفراغ.</li>
+  </ul>
 
   <h2>متى تغادر البيانات جهازك</h2>
-  <p>فقط عندما تفعل ذلك بنفسك:</p>
+  <p>إضافةً إلى ما يوضّحه قسما <a href="#ar-subtitles">الترجمة النصية</a> و<a href="#ar-pro">شراء Pro</a> أعلاه، لا تغادر البيانات جهازك إلا في هذه الحالات:</p>
   <ul>
-    <li><strong>المشاركة:</strong> تُرسل الملفات إلى التطبيق الذي تختاره.</li>
-    <li><strong>الفتح بتطبيق آخر:</strong> يُسلَّم الملف إلى التطبيق الذي تختاره. وفي الفيديو قد يُمرَّر الموضع الذي توقفت عنده ليُكمل التشغيل، وقد يُعيد ذلك التطبيق الموضع الذي توقفت عنده فيه.</li>
-    <li><strong>التصدير من الفراغ:</strong> تُنسخ الملفات إلى المجلد الذي تختاره.</li>
+    <li><strong>عندما تشارك ملفًا أو تفتحه بتطبيق آخر أو تصدّره من الفراغ،</strong> يذهب إلى التطبيق أو المجلد الذي تختاره. وفي الفيديو قد يُمرَّر معه موضع توقفك.</li>
+    <li><strong>النسخ الاحتياطي في أندرويد.</strong> إذا كان مفعّلًا، فقد ينسخ أندرويد إعدادات التطبيق وتخصيصاته إلى حسابك في Google أو إلى هاتف جديد. ويُستثنى من ذلك الفراغ ومفاتيحه، وسلة المحذوفات، وفهرس الملفات بما فيه من مجموعاتك المخصّصة وملفاتك المفضلة وقوائم التشغيل، ومواضع التشغيل، وملفات الترجمة النصية، وإثبات الشراء، ومعرّف ML Kit وبياناته التشخيصية. ولا يستطيع المطوّر الاطلاع على النسخ الاحتياطية.</li>
+    <li><strong>تقارير الأعطال.</strong> إذا سمحت إعدادات جهازك، فقد يزوّد Google Play المطوّر بتقارير عن الأعطال وحالات التجمّد لا تكشف هويتك.</li>
   </ul>
-
-  <h3 id="ar-subtitles">الترجمة النصية</h3>
-  <p>هاتان هما الميزتان الوحيدتان اللتان يستخدم التطبيق نفسه الإنترنت من أجلهما؛ أما الشراء فيجري عبر تطبيق <span dir="ltr">Google Play</span>. ولا تبدأ أي منهما إلا حين تبدأها بنفسك، من قائمة الترجمة النصية في الفيديو أو من إضافة الترجمة وقائمة حزم اللغات في الإعدادات. والشيء الوحيد الذي قد يُرسل لاحقًا من تلقاء نفسه هو البيانات التشخيصية من مكوّنات <span dir="ltr">Google</span>: بيانات <span dir="ltr">ML Kit</span> الموصوفة أدناه، وبيانات مكوّن الشراء الموصوفة في قسم <a href="#ar-pro">شراء <span dir="ltr">Pro</span></a>. ولا تتاح أي منهما لفيديو في الفراغ، ولا يُرسل شيء مما في الفراغ إلى أي مكان أبدًا.</p>
-  <ul>
-    <li><strong>البحث عن ترجمة نصية على الإنترنت.</strong> يذهب البحث إلى <a href="https://www.opensubtitles.com" dir="ltr">OpenSubtitles.com</a>. ويُرسل النص الموجود في مربع البحث (ويبدأ باسم ملف الفيديو، ويمكنك تغييره)، واللغات التي اخترتها، وبصمة للفيديو: رقم من 16 خانة يُحسب من حجم الملف ومن أول 64 كيلوبايت منه وآخر 64 كيلوبايت، يساعد على إيجاد ترجمة معدّة لذلك الإصدار بعينه ولا يحوي شيئًا من الصورة أو الصوت. وعند تنزيل ترجمة يُرسل أيها اخترت. ويرى OpenSubtitles أيضًا عنوان IP الخاص بك كما يراه أي موقع. لا تسجّل الدخول، ولا يُرسل التطبيق أي شيء آخر عنك. ويتعامل OpenSubtitles مع هذه البيانات وفق سياسة الخصوصية الخاصة به.</li>
-    <li><strong>ترجمة الترجمة النصية إلى لغة أخرى.</strong> تجري الترجمة على هاتفك باستخدام <span dir="ltr">ML Kit</span> من <span dir="ltr">Google</span>، ولا يُرسل نص الترجمة إلى أي مكان. وليس <span dir="ltr">ML Kit</span> جزءًا من التطبيق عند تثبيته، بل هو إضافة حجمها نحو 7 ميغابايت ينزّلها <span dir="ltr">Google Play</span> في أول مرة تطلب فيها ترجمة ترجمة نصية أو تثبّتها من الإعدادات، ويمكنك إزالتها من الإعدادات. وقبل ذلك لا يكون شيء من <span dir="ltr">ML Kit</span> على هاتفك، فلا يعمل منه شيء ولا يُرسل شيئًا. وفي أول مرة تترجم فيها من لغة أو إليها، ينزّل التطبيق حزمة تلك اللغة من <span dir="ltr">Google</span>، نحو 30 ميغابايت (عبر Wi-Fi أو أي شبكة غير محدودة الاستهلاك فقط، ما لم تُلغِ تحديد الخيار). والترجمات مدعومة من <span dir="ltr">Google Translate</span>. وبعد أن تستخدم <span dir="ltr">ML Kit</span> (عند الترجمة، أو عند فتح نافذة الترجمة التي تتعرّف على لغة الترجمة النصية، أو عند فتح قائمة حزم اللغات في الإعدادات) قد يرسل إلى <span dir="ltr">Google</span> معلومات تشخيصية ومعلومات عن الاستخدام. وهو يحفظها على الهاتف ويرسلها لاحقًا في الخلفية متى اتصل الهاتف بالإنترنت، وقد يكون ذلك بعد أن تغلق النافذة أو التطبيق. وهذه المعلومات هي الشركة المصنّعة لجهازك وطرازه وإصدار أندرويد، واسم التطبيق وإصداره، ومعرّفًا لهذا التثبيت، وأرقامًا عن الأداء كالمدة التي استغرقتها الترجمة ورموز الأخطاء، وزوج اللغتين المترجم بينهما. ولا تتضمن أبدًا نص الترجمة النصية ولا ملفاتك ولا أي شيء من الفراغ. وتقول <span dir="ltr">Google</span> إنها تستخدمها لصيانة <span dir="ltr">ML Kit</span> وتحسينه ولا تنقلها إلى أطراف ثالثة؛ راجع <a href="https://developers.google.com/ml-kit/android-data-disclosure">إفصاح <span dir="ltr">Google</span> عن بيانات <span dir="ltr">ML Kit</span></a>.</li>
-  </ul>
-
-  <h3 id="ar-pro">شراء <span dir="ltr">Pro</span></h3>
-  <p><span dir="ltr">Pro</span> عملية شراء لمرة واحدة، يتولاها <span dir="ltr">Google Play</span> بالكامل وفق <a href="https://policies.google.com/privacy">سياسة الخصوصية لدى <span dir="ltr">Google</span></a>.</p>
-  <ul>
-    <li><strong>ما يتلقاه التطبيق.</strong> لا يرى التطبيق بيانات بطاقتك ولا بيانات الدفع ولا اسمك أبدًا. يعطيه <span dir="ltr">Google Play</span> السعر ليعرضه لك، وبعد أن تشتري <span dir="ltr">Pro</span> يعطيه الإيصال الموقّع الموصوف أعلاه. ويبقى الإيصال على هاتفك؛ ويعيد التطبيق رمز الشراء الوارد فيه إلى تطبيق <span dir="ltr">Google Play</span> لتأكيد وصول عملية الشراء، ولا يرسله إلى أي مكان آخر.</li>
-    <li><strong>التحقق من <span dir="ltr">Pro</span>.</strong> كلما فتحت التطبيق أو عدت إليه، يسأل تطبيقَ <span dir="ltr">Google Play</span> على هاتفك هل يملك حسابك <span dir="ltr">Pro</span>. وبذلك يعرف بعملية شراء تمت على هاتف آخر أو باسترداد المبلغ. وما دامت دفعة أجريتها لم تكتمل بعد، يسأل التطبيق أيضًا نحو مرتين في اليوم في الخلفية لتكتمل عملية الشراء. ولا يرسل هذا التحقق شيئًا إلى المطوّر.</li>
-    <li><strong>ما يتلقاه المطوّر.</strong> يعرض <span dir="ltr">Google Play</span> للمطوّر طلبات شراء <span dir="ltr">Pro</span>، كما يفعل مع كل تطبيق يبيع شيئًا: مثل رقم الطلب والمنتج والتاريخ والمبلغ وبلد المشتري. ولا يشمل ذلك بيانات البطاقة أو الدفع أبدًا. ويستخدمها المطوّر لاسترداد الأموال والرد على الأسئلة المتعلقة بالشراء وللمحاسبة والضرائب.</li>
-    <li><strong>البيانات التشخيصية لمكوّن الشراء من <span dir="ltr">Google</span>.</strong> يستطيع المكوّن الذي يخاطب به التطبيق <span dir="ltr">Google Play</span> أن يرسل إلى <span dir="ltr">Google</span> بيانات تشخيصية عن نفسه، مثل الطلب الذي أجراه ورمز الخطأ إن وُجد. والجزء الذي يرسلها مستبعد من التطبيق عند تثبيته، فلا يُرسل شيء. لكن إضافة الترجمة تحتوي على هذا الجزء نفسه لأن <span dir="ltr">ML Kit</span> يحتاج إليه. ولذلك قد يرسل مكوّن الشراء بياناته التشخيصية إلى <span dir="ltr">Google</span> أيضًا ما دامت الإضافة مثبّتة، بالطريقة نفسها التي يرسل بها <span dir="ltr">ML Kit</span> بياناته ومع النوع نفسه من المعلومات عن جهازك وعن التطبيق. ولا تتضمن أبدًا ملفاتك ولا أي شيء من الفراغ.</li>
-  </ul>
-
-  <p><strong>النسخ الاحتياطي في أندرويد.</strong> إذا كان النسخ الاحتياطي مفعّلًا على جهازك، فقد ينسخ أندرويد إعدادات التطبيق وتخصيصاته، ومنها أسماء المجموعات والأيقونات التي اخترتها والتطبيقات التي اخترتها للمقاطع القصيرة والفيديوهات، إلى حسابك في <span dir="ltr">Google</span> أو إلى هاتف جديد عند نقل بياناتك. أما الفراغ ومفاتيحه وسلة المحذوفات وفهرس الملفات ومواضع التشغيل وملفات الترجمة النصية التي يحتفظ بها التطبيق وإثبات الشراء ومعرّف التثبيت الذي يستخدمه <span dir="ltr">ML Kit</span> وبياناته التشخيصية التي لم تُرسل بعد فتُستثنى دائمًا، ولأن المجموعات المخصّصة والملفات التي أضفتها إلى المجموعات يدويًا وملفاتك المفضلة وقوائم التشغيل محفوظة في فهرس الملفات فإنها تبقى على الهاتف أيضًا. تتولى <span dir="ltr">Google</span> النسخ الاحتياطية وفق سياسة الخصوصية الخاصة بها، ولا يستطيع المطوّر الاطلاع عليها.</p>
-  <p><strong>تقارير الأعطال.</strong> إذا سمحت إعدادات جهازك، قد يزوّد <span dir="ltr">Google Play</span> المطوّر بتقارير عن الأعطال وحالات التجمّد لا تكشف هويتك. تأتي هذه التقارير من <span dir="ltr">Google Play</span> لا من التطبيق.</p>
 
   <h2>حذف بياناتك</h2>
-  <p>يُحذف كل ما يحفظه التطبيق عند مسح بيانات التطبيق أو إلغاء تثبيته، ويشمل ذلك الفراغ ورمزه وسلة المحذوفات، لذا صدّر ما تريد الاحتفاظ به أولًا. أما الترجمات المحفوظة بجانب الفيديو فتبقى هناك كملفاتك الأخرى. وهناك استثناء واحد: بدءًا من أندرويد 11، قد تعرض شاشة إلغاء التثبيت في هاتفك خيار الاحتفاظ ببيانات التطبيق، فإن حدّدتَه بقيت البيانات على جهازك وعادت إلى التطبيق إذا أعدت تثبيته. ولحذفها لاحقًا، أعد تثبيت التطبيق ثم ألغِ تثبيته من جديد دون تحديد هذا الخيار. أما ملفاتك الأخرى فتبقى في مكانها.</p>
-  <p>لا يرسل التطبيق إلى المطوّر أي بيانات عنك، فليس هناك شيء منها تطلب من المطوّر حذفه. وإذا اشتريت <span dir="ltr">Pro</span>، تحتفظ <span dir="ltr">Google</span> بالطلب وتعرضه للمطوّر كما هو موضّح في قسم <a href="#ar-pro">شراء <span dir="ltr">Pro</span></a>؛ ولا يؤدي حذف التطبيق إلى حذف الطلب أو عملية الشراء. أما ما يتلقّاه <span dir="ltr">OpenSubtitles.com</span> و<span dir="ltr">Google</span> فيُحفظ وفق سياسة الخصوصية الخاصة بكل منهما.</p>
+  <p>يؤدي مسح بيانات التطبيق أو إلغاء تثبيته إلى حذف كل ما يحفظه، ومنه الفراغ وسلة المحذوفات، لذا صدّر ما تريد الاحتفاظ به أولًا. وبدءًا من أندرويد 11، قد تعرض شاشة إلغاء التثبيت الاحتفاظ ببيانات التطبيق، فإن حدّدت هذا الخيار بقيت البيانات على جهازك إلى أن تعيد تثبيت التطبيق ثم تلغي تثبيته من دون تحديده. أما ملفاتك الأخرى فتبقى في مكانها.</p>
+  <p>لا يرسل التطبيق إلى المطوّر أي بيانات عنك، فليس لديه شيء منها ليحذفه. وتحتفظ Google بطلبات شراء Pro، ولا يحذفها حذف التطبيق. ويحتفظ OpenSubtitles.com وGoogle بما يتلقّيانه وفق سياسة الخصوصية الخاصة بكل منهما.</p>
 
   <h2>الأطفال</h2>
-  <p>التطبيق غير موجّه للأطفال. ولا يرسل التطبيق إلى المطوّر بيانات شخصية عن أي شخص، بمن فيهم الأطفال؛ وراجع قسم <a href="#ar-subtitles">الترجمة النصية</a> لمعرفة ما يجمعه <span dir="ltr">ML Kit</span> من <span dir="ltr">Google</span> إذا استُخدمت الترجمة، وقسم <a href="#ar-pro">شراء <span dir="ltr">Pro</span></a> لمعرفة ما يعرضه <span dir="ltr">Google Play</span> للمطوّر عن عملية الشراء.</p>
+  <p>التطبيق غير موجّه للأطفال، ولا يرسل إلى المطوّر بيانات شخصية عن أي شخص. راجع <a href="#ar-subtitles">الترجمة النصية</a> لمعرفة ما يتلقاه OpenSubtitles.com وML Kit من Google، و<a href="#ar-pro">شراء Pro</a> لمعرفة ما يراه المطوّر عن عملية الشراء.</p>
 
-  <h2>التغييرات على هذه السياسة</h2>
-  <p>إذا تغيّرت هذه السياسة، تُنشر النسخة الجديدة في هذه الصفحة مع تاريخ «آخر تحديث» جديد.</p>
-
-  <h2>التواصل</h2>
-  <p>لأي سؤال عن هذه السياسة أو عن خصوصيتك: <a href="mailto:haex@gmail.com" dir="ltr">haex@gmail.com</a></p>
+  <h2>التغييرات والتواصل</h2>
+  <p>تُنشر أي نسخة جديدة من هذه السياسة في هذه الصفحة مع تاريخ «آخر تحديث» جديد. لأي سؤال: <a href="mailto:haex@gmail.com" dir="ltr">haex@gmail.com</a></p>
 </article>
 
 </main>
