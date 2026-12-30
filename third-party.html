@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Third-party software – Exception</title>
-<meta name="description" content="Open source notices for Exception, the Android file manager (com.exception.filemanager): FFmpeg under the LGPL, with source and build instructions.">
+<meta name="description" content="Open source notices for Exception, the Android file manager (com.exception.filemanager): FFmpeg and 7-Zip under the LGPL, with source and build instructions.">
 <style>
   :root {
     --bg: #fbfbfd;
@@ -71,7 +71,7 @@
       <dt>App</dt><dd>Exception for Android (<code>com.exception.filemanager</code>)</dd>
       <dt>Developer</dt><dd>Hazem Oukal</dd>
       <dt>Contact</dt><dd><a href="mailto:haex@gmail.com">haex@gmail.com</a></dd>
-      <dt>Last updated</dt><dd>12 December 2026</dd>
+      <dt>Last updated</dt><dd>28 December 2026</dd>
       <dt>See also</dt><dd><a href="./">Privacy policy</a></dd>
     </dl>
   </div>
@@ -97,6 +97,21 @@
   </ol>
   <p>Written offer: if you would rather receive a copy of these materials, that is the complete FFmpeg source at the commit above, the wrapper source, the CMake file and both build scripts, write to <a href="mailto:haex@gmail.com">haex@gmail.com</a>. The offer is valid for at least three years from the date you received the app, and costs you at most what sending the copy costs.</p>
 
+  <h2>7-Zip and unRAR</h2>
+  <p>Exception opens zip, 7z, RAR and tar archives with parts of <a href="https://www.7-zip.org">7-Zip</a> 26.06. 7-Zip is Copyright © 1999–2026 Igor Pavlov and is licensed under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">GNU Lesser General Public License, version 2.1</a> or later. A few of its files are under the BSD licences: LZFSE (Copyright © 2015–2016 Apple Inc.), Zstandard (Copyright © Facebook, Inc.) and XXH64 (Copyright © 2012–2021 Yann Collet).</p>
+  <p>The decompression engine for RAR archives was developed using source code of the unRAR program. All copyrights to the original unRAR code are owned by Alexander Roshal. <strong>The unRAR sources cannot be used to re-create the RAR compression algorithm, which is proprietary, and the code may not be used to develop a RAR (WinRAR) compatible archiver.</strong></p>
+  <ul>
+    <li>7-Zip 26.06, used unmodified: <a href="https://github.com/ip7z/7zip/releases/tag/26.06">github.com/ip7z/7zip, release 26.06</a>, file <code>7z2606-src.tar.xz</code>, SHA-256 <code>a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4</code>.</li>
+    <li>The complete source of the library as the app has it: <a href="third-party/archives-source.zip">archives-source.zip</a>. It holds the 7-Zip files that are compiled, the layer around them, the build files, 7-Zip's licence texts and a README.</li>
+  </ul>
+  <p>To replace the 7-Zip in the app with a modified one, build a new <code>libarchives.so</code> and put it in place of the one in the app package (<code>lib/&lt;abi&gt;/libarchives.so</code>):</p>
+  <ol>
+    <li>Unpack <code>archives-source.zip</code> and make your changes under <code>src/main/cpp/7zip</code>.</li>
+    <li>Configure it with CMake 3.22 or later and the Android NDK (28.2.13676358 was used):<br><code>cmake -S archives/src/main/cpp -B out -DCMAKE_TOOLCHAIN_FILE=&lt;ndk&gt;/build/cmake/android.toolchain.cmake -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release</code></li>
+    <li>Build it: <code>cmake --build out</code>.</li>
+  </ol>
+  <p>The written offer above holds for this source too.</p>
+
   <h2>Other libraries</h2>
   <p>AndroidX Media3 (ExoPlayer), the AndroidX Jetpack and Compose libraries, Kotlin and the kotlinx libraries, and Coil are used under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>. AndroidX DataStore carries a copy of Google's protobuf-lite runtime, which is under the <a href="https://opensource.org/licenses/BSD-3-Clause">BSD 3-Clause License</a>. The notices and both licence texts are shown in the app under Settings, About, Open source licences.</p>
 
@@ -112,7 +127,7 @@
       <dt>التطبيق</dt><dd>Exception لأندرويد (<code>com.exception.filemanager</code>)</dd>
       <dt>المطوّر</dt><dd>حازم عوكل</dd>
       <dt>التواصل</dt><dd><a href="mailto:haex@gmail.com">haex@gmail.com</a></dd>
-      <dt>آخر تحديث</dt><dd>12 ديسمبر 2026</dd>
+      <dt>آخر تحديث</dt><dd>28 ديسمبر 2026</dd>
       <dt>انظر أيضًا</dt><dd><a href="./">سياسة الخصوصية</a></dd>
     </dl>
   </div>
@@ -137,6 +152,21 @@
     <li>ابنِ الوحدة بـ Gradle (<code>./gradlew :lib-decoder-ffmpeg:assembleRelease</code>)؛ فيربط CMake ملف <code>libffmpegJNI.so</code> من <code>ffmpeg_jni.cc</code> ومكتباتك.</li>
   </ol>
   <p>عرض مكتوب: إن كنت تفضّل الحصول على نسخة من هذه المواد، أي مصدر FFmpeg الكامل عند الالتزام المذكور أعلاه ومصدر الغلاف وملف CMake وسكربتَي البناء، فراسل <a href="mailto:haex@gmail.com">haex@gmail.com</a>. يسري هذا العرض ثلاث سنوات على الأقل من تاريخ حصولك على التطبيق، ولا يكلّفك أكثر من تكلفة إرسال النسخة.</p>
+
+  <h2><span dir="ltr">7-Zip</span> و<span dir="ltr">unRAR</span></h2>
+  <p>يفتح Exception الملفات المضغوطة بصيغ zip و7z وRAR وtar بأجزاء من <a href="https://www.7-zip.org"><span dir="ltr">7-Zip</span></a> الإصدار 26.06. حقوق <span dir="ltr">7-Zip</span> محفوظة © 1999–2026 لـ <span dir="ltr">Igor Pavlov</span>، وهو مرخّص بموجب <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">رخصة GNU العمومية الصغرى (LGPL)، الإصدار 2.1</a> أو أحدث. وتخضع بضعة من ملفاته لرخص BSD: ‏<span dir="ltr">LZFSE (© 2015–2016 Apple Inc.)</span> و<span dir="ltr">Zstandard (© Facebook, Inc.)</span> و<span dir="ltr">XXH64 (© 2012–2021 Yann Collet)</span>.</p>
+  <p>طُوّر محرّك فكّ ضغط ملفات RAR باستخدام الشيفرة المصدرية لبرنامج unRAR. جميع حقوق شيفرة unRAR الأصلية ملك لـ <span dir="ltr">Alexander Roshal</span>. <strong>لا يجوز استخدام مصادر unRAR لإعادة إنشاء خوارزمية ضغط RAR، وهي خوارزمية مملوكة، ولا يجوز استخدام هذه الشيفرة لتطوير برنامج ضغط متوافق مع RAR (‏WinRAR).</strong></p>
+  <ul>
+    <li><span dir="ltr">7-Zip 26.06</span>، مستخدم دون تعديل: <a href="https://github.com/ip7z/7zip/releases/tag/26.06"><span dir="ltr">github.com/ip7z/7zip</span>، الإصدار 26.06</a>، الملف <code>7z2606-src.tar.xz</code>، وبصمة SHA-256 هي <code>a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4</code>.</li>
+    <li>المصدر الكامل للمكتبة كما هي في التطبيق: <a href="third-party/archives-source.zip">archives-source.zip</a>. يحتوي على ملفات <span dir="ltr">7-Zip</span> المستخدمة والطبقة المحيطة بها وملفات البناء ونصوص تراخيص <span dir="ltr">7-Zip</span> وملف README.</li>
+  </ul>
+  <p>لاستبدال <span dir="ltr">7-Zip</span> في التطبيق بنسخة معدّلة، ابنِ ملف <code>libarchives.so</code> جديدًا وضعه مكان الموجود في حزمة التطبيق (<code>lib/&lt;abi&gt;/libarchives.so</code>):</p>
+  <ol>
+    <li>فكّ ضغط <code>archives-source.zip</code> وأجرِ تعديلاتك داخل <code>src/main/cpp/7zip</code>.</li>
+    <li>اضبط البناء باستخدام CMake 3.22 أو أحدث وAndroid NDK (استُخدم الإصدار 28.2.13676358):<br><code dir="ltr">cmake -S archives/src/main/cpp -B out -DCMAKE_TOOLCHAIN_FILE=&lt;ndk&gt;/build/cmake/android.toolchain.cmake -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 -DANDROID_STL=c++_static -DCMAKE_BUILD_TYPE=Release</code></li>
+    <li>ابنِ المكتبة: <code dir="ltr">cmake --build out</code>.</li>
+  </ol>
+  <p>ويسري العرض المكتوب أعلاه على هذا المصدر أيضًا.</p>
 
   <h2>مكتبات أخرى</h2>
   <p>تُستخدم AndroidX Media3 (ExoPlayer) ومكتبات AndroidX Jetpack وCompose وKotlin ومكتبات kotlinx وCoil بموجب <a href="https://www.apache.org/licenses/LICENSE-2.0">رخصة Apache، الإصدار 2.0</a>. وتحمل AndroidX DataStore نسخة من مكتبة protobuf-lite من Google، وهي خاضعة <a href="https://opensource.org/licenses/BSD-3-Clause">لرخصة BSD ذات البنود الثلاثة</a>. وتُعرض الإشعارات ونصّا الرخصتين داخل التطبيق في الإعدادات، حول التطبيق، تراخيص المصادر المفتوحة.</p>
